@@ -1,3 +1,4 @@
+using cw8.Infrastructure;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -12,7 +13,7 @@ builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
-builder.Services.AddDbContext<MasterContext>(opt => 
+builder.Services.AddDbContext<ApbdContext>(opt => 
     opt.UseSqlServer(builder.Configuration.GetConnectionString("Default")));
 // builder.Services.AddScoped<IComputerService, ComputerService>();
 //
