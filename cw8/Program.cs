@@ -1,9 +1,7 @@
+using cw8;
 using cw8.Infrastructure;
-using Microsoft.AspNetCore.Builder;
+using cw8.Services;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Hosting;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -15,9 +13,9 @@ builder.Services.AddOpenApi();
 
 builder.Services.AddDbContext<ApbdContext>(opt => 
     opt.UseSqlServer(builder.Configuration.GetConnectionString("Default")));
-// builder.Services.AddScoped<IComputerService, ComputerService>();
-//
-// builder.Services.AddExceptionHandler<ExceptionHandler>();
+builder.Services.AddScoped<IPatientService, PatientService>();
+
+builder.Services.AddExceptionHandler<ExceptionHandler>();
 builder.Services.AddProblemDetails();
 
 var app = builder.Build();
